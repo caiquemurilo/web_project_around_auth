@@ -98,6 +98,10 @@ function App() {
     })();
   }
 
+  function handleRegister({ email, password }) {
+    console.log("Registro enviado:", { email, password });
+  }
+
   return (
     <CurrentUserContext.Provider
       value={{ currentUser, isLoggedIn, handleUpdateUser, handleUpdateAvatar }}
@@ -134,7 +138,7 @@ function App() {
             path="/signup"
             element={
               <ProtectedRoute anonymousOnly>
-                <Register />
+                <Register onRegister={handleRegister} />
               </ProtectedRoute>
             }
           />
