@@ -13,7 +13,7 @@ import { api } from "../utils/api";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 function App() {
   const [currentUser, setCurrentUser] = useState([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
@@ -118,6 +118,7 @@ function App() {
 
   function handleLogin({ email, password }) {
     console.log("Login enviado:", { email, password });
+    setInfoTooltip({ isOpen: true, isSuccess: false });
   }
 
   function handleSignOut() {

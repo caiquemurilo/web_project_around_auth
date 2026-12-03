@@ -83,3 +83,25 @@
 .auth__link:hover {
   opacity: 0.6;
 }
+
+@media screen and (max-width: 544px) {
+  .auth {
+    max-width: 260px;
+  }
+
+  .auth__title {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+
+  .auth__submit-button {
+    height: 46px;
+    margin-top: 143px;
+    font-size: 16px;
+  }
+
+  .auth__redirect {
+    margin: 20px 0 40px;
+    font-size: 12px;
+  }
+}

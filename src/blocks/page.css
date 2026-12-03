@@ -3,6 +3,7 @@
 }
 
 .page__content {
+  /* box-sizing: border-box; */
   padding: 0 40px;
   background-color: black;
   min-height: 100vh;
@@ -27,5 +28,11 @@
 @media screen and (max-width: 720px) {
   .page__content {
     padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 544px) {
+  .page__auth {
+    margin-top: 40px;
   }
 }

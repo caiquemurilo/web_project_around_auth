@@ -1,10 +1,15 @@
 .header {
-  min-height: 120px;
   font-family: "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(84, 84, 84, 0.7);
+}
+
+.header__bar {
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(84, 84, 84, 0.7);
 }
 
 .header__logo {
@@ -57,8 +62,14 @@
   opacity: 0.6;
 }
 
+/* Escondidos no desktop */
+.header__menu-button,
+.header__mobile-menu {
+  display: none;
+}
+
 @media screen and (max-width: 544px) {
-  .header {
+  .header__bar {
     min-height: 85px;
   }
 
@@ -66,5 +77,54 @@
     width: 126px;
     height: 24px;
     margin: 0 0 0 7px;
+  }
+
+  /* No mobile logado, esconde o nav horizontal e mostra o botão hambúrguer */
+  .header__nav_type_logged {
+    display: none;
+  }
+
+  .header__menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Só aplica o efeito de hover em dispositivos que têm mouse/cursor real */
+  @media (hover: hover) {
+    .header__menu-button:hover {
+      opacity: 0.6;
+    }
+  }
+
+  .header__menu-button:active {
+    opacity: 0.6;
+  }
+
+  .header__menu-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .header__mobile-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(84, 84, 84, 0.7);
+  }
+
+  .header__link {
+    font-size: 14px;
+    line-height: 17px;
   }
 }

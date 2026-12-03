@@ -13,7 +13,7 @@ export default function InfoTooltip({ isOpen, onClose, isSuccess }) {
       <div className="popup__content popup__content_type_tooltip">
         <button
           aria-label="Fechar pop-up"
-          className="popup__close"
+          className="popup__close popup__close_type_tooltip"
           type="button"
           onClick={onClose}
         />
