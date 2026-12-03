@@ -102,6 +102,9 @@ function App() {
     console.log("Registro enviado:", { email, password });
   }
 
+  function handleLogin({ email, password }) {
+    console.log("Login enviado:", { email, password });
+  }
   return (
     <CurrentUserContext.Provider
       value={{ currentUser, isLoggedIn, handleUpdateUser, handleUpdateAvatar }}
@@ -130,7 +133,7 @@ function App() {
             path="/signin"
             element={
               <ProtectedRoute anonymousOnly>
-                <Login />
+                <Login onLogin={handleLogin} />
               </ProtectedRoute>
             }
           />
