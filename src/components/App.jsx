@@ -4,6 +4,7 @@ import Footer from "./Footer/Footer";
 import Login from "./Login/Login";
 import Register from "./Register/Register";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
+import InfoTooltip from "./InfoTooltip/InfoTooltip";
 
 import { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -16,6 +17,12 @@ function App() {
 
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
+
+  // Controla visibilidade (isOpen) e tipo de feedback (isSuccess) do modal InfoTooltip
+  const [infoTooltip, setInfoTooltip] = useState({
+    isOpen: false,
+    isSuccess: false,
+  });
 
   useEffect(() => {
     api.getInitialCards().then((data) => {
@@ -86,6 +93,10 @@ function App() {
     setPopup(null);
   }
 
+  function handleCloseInfoTooltip() {
+    setInfoTooltip((prev) => ({ ...prev, isOpen: false }));
+  }
+
   function handleUpdateAvatar(data) {
     (async () => {
       await api
@@ -100,6 +111,7 @@ function App() {
 
   function handleRegister({ email, password }) {
     console.log("Registro enviado:", { email, password });
+    setInfoTooltip({ isOpen: true, isSuccess: true });
   }
 
   function handleLogin({ email, password }) {
@@ -156,6 +168,13 @@ function App() {
             }
           />
         </Routes>
+
+        {/* Fica fora das <Routes> para poder abrir sobre qualquer página (ex: /signup e /signin) */}
+        <InfoTooltip
+          isOpen={infoTooltip.isOpen}
+          isSuccess={infoTooltip.isSuccess}
+          onClose={handleCloseInfoTooltip}
+        />
       </div>
     </CurrentUserContext.Provider>
   );
