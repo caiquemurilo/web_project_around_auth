@@ -13,10 +13,12 @@ import { api } from "../utils/api";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 function App() {
   const [currentUser, setCurrentUser] = useState([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
+
+  const [email, setEmail] = useState("user@example.com");
 
   // Controla visibilidade (isOpen) e tipo de feedback (isSuccess) do modal InfoTooltip
   const [infoTooltip, setInfoTooltip] = useState({
@@ -117,12 +119,23 @@ function App() {
   function handleLogin({ email, password }) {
     console.log("Login enviado:", { email, password });
   }
+
+  function handleSignOut() {
+    console.log("Logout acionado");
+    setIsLoggedIn(false);
+    setEmail("");
+  }
+
   return (
     <CurrentUserContext.Provider
       value={{ currentUser, isLoggedIn, handleUpdateUser, handleUpdateAvatar }}
     >
       <div className="page__content">
-        <Header />
+        <Header
+          isLoggedIn={isLoggedIn}
+          email={email}
+          onSignOut={handleSignOut}
+        />
         <Routes>
           <Route
             path="/"
