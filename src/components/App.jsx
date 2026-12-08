@@ -28,6 +28,7 @@ function App() {
   const [cards, setCards] = useState([]);
 
   const [email, setEmail] = useState("");
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   // Controla visibilidade (isOpen) e tipo de feedback (isSuccess) do modal InfoTooltip
   const [infoTooltip, setInfoTooltip] = useState({
@@ -41,6 +42,7 @@ function App() {
   useEffect(() => {
     const jwt = getToken();
     if (!jwt) {
+      setIsCheckingAuth(false);
       return;
     }
 
@@ -49,11 +51,13 @@ function App() {
       .then((res) => {
         setIsLoggedIn(true);
         setEmail(res.data.email);
-        navigate("/");
       })
       .catch((err) => {
         console.error(err);
         removeToken();
+      })
+      .finally(() => {
+        setIsCheckingAuth(false);
       });
   }, []);
 
@@ -184,6 +188,9 @@ function App() {
     })();
   }
 
+  if (isCheckingAuth) {
+    return <div className="page__content" />;
+  }
   return (
     <CurrentUserContext.Provider
       value={{ currentUser, isLoggedIn, handleUpdateUser, handleUpdateAvatar }}
