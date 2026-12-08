@@ -17,7 +17,9 @@ import {
 
 import { api } from "../utils/api";
 import * as auth from "../utils/auth";
+import { setToken, getToken, removeToken } from "../utils/token";
 import CurrentUserContext from "../contexts/CurrentUserContext";
+
 function App() {
   const [currentUser, setCurrentUser] = useState({});
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -35,6 +37,25 @@ function App() {
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const jwt = getToken();
+    if (!jwt) {
+      return;
+    }
+
+    auth
+      .checkToken(jwt)
+      .then((res) => {
+        setIsLoggedIn(true);
+        setEmail(res.data.email);
+        navigate("/");
+      })
+      .catch((err) => {
+        console.error(err);
+        removeToken();
+      });
+  }, []);
 
   useEffect(() => {
     api.getInitialCards().then((data) => {
@@ -73,6 +94,7 @@ function App() {
         if (userData.token) {
           setIsLoggedIn(true);
           setEmail(email);
+          setToken(userData.token);
           // Redireciona para a página anterior ou para a página inicial (para quando o projeto tiver mais páginas)
           const redirectPath = location.state?.from?.pathname || "/";
           navigate(redirectPath);
@@ -85,6 +107,7 @@ function App() {
   }
 
   function handleSignOut() {
+    removeToken();
     setIsLoggedIn(false);
     setEmail("");
     navigate("/signin");
