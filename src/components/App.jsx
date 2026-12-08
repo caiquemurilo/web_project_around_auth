@@ -7,24 +7,34 @@ import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
 import InfoTooltip from "./InfoTooltip/InfoTooltip";
 
 import { useState, useEffect } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
 
 import { api } from "../utils/api";
+import * as auth from "../utils/auth";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 function App() {
-  const [currentUser, setCurrentUser] = useState([]);
+  const [currentUser, setCurrentUser] = useState({});
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
 
-  const [email, setEmail] = useState("user@example.com");
+  const [email, setEmail] = useState("");
 
   // Controla visibilidade (isOpen) e tipo de feedback (isSuccess) do modal InfoTooltip
   const [infoTooltip, setInfoTooltip] = useState({
     isOpen: false,
     isSuccess: false,
   });
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     api.getInitialCards().then((data) => {
@@ -39,6 +49,46 @@ function App() {
       });
     })();
   }, []);
+
+  function handleRegister({ email, password }) {
+    auth
+      .register(email, password)
+      .then(() => {
+        setInfoTooltip({ isOpen: true, isSuccess: true });
+        navigate("/signin");
+      })
+      .catch((err) => {
+        console.error(err);
+        setInfoTooltip({ isOpen: true, isSuccess: false });
+      });
+  }
+
+  function handleLogin({ email, password }) {
+    if (!email || !password) {
+      return;
+    }
+    auth
+      .authorize(email, password)
+      .then((userData) => {
+        if (userData.token) {
+          setIsLoggedIn(true);
+          setEmail(email);
+          // Redireciona para a página anterior ou para a página inicial (para quando o projeto tiver mais páginas)
+          const redirectPath = location.state?.from?.pathname || "/";
+          navigate(redirectPath);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        setInfoTooltip({ isOpen: true, isSuccess: false });
+      });
+  }
+
+  function handleSignOut() {
+    setIsLoggedIn(false);
+    setEmail("");
+    navigate("/signin");
+  }
 
   async function handleAddPlaceSubmit(newCardData) {
     await api
@@ -109,22 +159,6 @@ function App() {
         })
         .catch((error) => console.error(error));
     })();
-  }
-
-  function handleRegister({ email, password }) {
-    console.log("Registro enviado:", { email, password });
-    setInfoTooltip({ isOpen: true, isSuccess: true });
-  }
-
-  function handleLogin({ email, password }) {
-    console.log("Login enviado:", { email, password });
-    setInfoTooltip({ isOpen: true, isSuccess: false });
-  }
-
-  function handleSignOut() {
-    console.log("Logout acionado");
-    setIsLoggedIn(false);
-    setEmail("");
   }
 
   return (
