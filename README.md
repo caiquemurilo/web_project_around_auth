@@ -78,7 +78,7 @@ Since this project is built with Vite and React, the setup process requires Node
 **1. Clone the repository:**
 
 ```bash
-git clone [https://github.com/caiquemurilo/web_project_around_auth.git](https://github.com/caiquemurilo/web_project_around_auth.git)
+git clone https://github.com/caiquemurilo/web_project_around_auth.git
 cd web_project_around_auth
 ```
 
