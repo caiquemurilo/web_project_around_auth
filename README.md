@@ -55,9 +55,13 @@ web_project_around_auth/
 │   │   │               └── NewCard/
 │   │   ├── ProtectedRoute/
 │   │   └── Register/
-│   ├── contexts/        # Global state (CurrentUserContext.js)
+│   ├── contexts/
+│   │   └── CurrentUserContext.js
 │   ├── images/          # UI icons, feedback icons, and placeholders
-│   ├── utils/           # API & auth modules (api.js, auth.js, token.js)
+│   ├── utils/
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   └── token.js
 │   ├── vendor/          # Normalize CSS and Inter web fonts
 │   ├── index.css
 │   └── main.jsx
