@@ -17,7 +17,13 @@ function Login({ onLogin }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin(data);
+
+    if (!e.currentTarget.checkValidity()) return;
+
+    const email = data.email.trim();
+    if (!email || !data.password.trim()) return;
+
+    onLogin({ email, password: data.password });
   };
 
   return (

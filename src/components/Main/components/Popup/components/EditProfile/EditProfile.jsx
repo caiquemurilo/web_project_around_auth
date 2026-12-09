@@ -1,27 +1,37 @@
-import { useState, useContext } from 'react'
-import CurrentUserContext from '../../../../../../contexts/CurrentUserContext'
+import { useState, useContext } from "react";
+import CurrentUserContext from "../../../../../../contexts/CurrentUserContext";
+
 export default function EditProfile() {
-  const userContext = useContext(CurrentUserContext)
-  const {currentUser, handleUpdateUser} = userContext
-  
-  const [name, setName] = useState(currentUser.name)
-  const [description, setDescription] = useState(currentUser.about)
+  const userContext = useContext(CurrentUserContext);
+  const { currentUser, handleUpdateUser } = userContext;
+
+  const [name, setName] = useState(currentUser.name || "");
+  const [description, setDescription] = useState(currentUser.about || "");
 
   const handleNameChange = (e) => {
-    setName(e.target.value)
-  }
+    setName(e.target.value);
+  };
 
   const handleDescriptionChange = (e) => {
-    setDescription(e.target.value)
-  }
+    setDescription(e.target.value);
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    handleUpdateUser({ name, about:description })
-  }
+    e.preventDefault();
+
+    if (!e.currentTarget.checkValidity()) return;
+    if (name.trim().length < 2 || description.trim().length < 2) return;
+
+    handleUpdateUser({ name: name.trim(), about: description.trim() });
+  };
 
   return (
-    <form className="popup__form" id="edit-profile-form" name='profile-form' onSubmit={handleSubmit} noValidate>
+    <form
+      className="popup__form"
+      id="edit-profile-form"
+      name="profile-form"
+      onSubmit={handleSubmit}
+    >
       <input
         required
         className="popup__input popup__input_type_name"
@@ -52,5 +62,5 @@ export default function EditProfile() {
         Salvar
       </button>
     </form>
-  )
+  );
 }

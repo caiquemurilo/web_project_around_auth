@@ -1,23 +1,27 @@
-import { useState } from 'react';
+import { useState } from "react";
 export default function NewCard({ onAddPlaceSubmit }) {
-  const [name, setName] = useState('');
-  const [link, setLink] = useState('');
+  const [name, setName] = useState("");
+  const [link, setLink] = useState("");
 
   const handleNameChange = (e) => {
-    setName(e.target.value)
-  }
+    setName(e.target.value);
+  };
   const handleLinkChange = (e) => {
-    setLink(e.target.value)
-  }
-
+    setLink(e.target.value);
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    onAddPlaceSubmit({ name, link })
-  }
+    // Garante que a validação HTML5 passou e que o protocolo da URL é seguro
+    if (!e.currentTarget.checkValidity()) return;
+    if (name.trim().length < 2) return;
+    if (!/^https?:\/\//i.test(link.trim())) return;
+
+    onAddPlaceSubmit({ name: name.trim(), link: link.trim() });
+  };
   return (
-    <form className="popup__form" id="new-card-form" onSubmit={handleSubmit} noValidate>
+    <form className="popup__form" id="new-card-form" onSubmit={handleSubmit}>
       <input
         className="popup__input popup__input_type_card-name"
         name="place-name"
@@ -46,5 +50,5 @@ export default function NewCard({ onAddPlaceSubmit }) {
         Criar
       </button>
     </form>
-  )
+  );
 }

@@ -17,7 +17,13 @@ function Register({ onRegister }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onRegister(data);
+
+    if (!e.currentTarget.checkValidity()) return;
+
+    const email = data.email.trim();
+    if (!email || !data.password.trim()) return;
+
+    onRegister({ email, password: data.password });
   };
 
   return (
