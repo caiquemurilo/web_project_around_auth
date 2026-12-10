@@ -132,7 +132,7 @@ function App() {
       .createCard(newCardData)
       .then((newCard) => {
         // Atualiza o estado com uma cópia estendida, colocando o novo cartão no início
-        setCards([newCard, ...cards]);
+        setCards((prevCards) => [newCard, ...prevCards]);
         handleClosePopup();
       })
       .catch((error) => console.error(error));
@@ -143,8 +143,8 @@ function App() {
     await api
       .changeLikeCardStatus(card._id, !isLiked)
       .then((newCard) => {
-        setCards((state) =>
-          state.map((currentCard) =>
+        setCards((prevCards) =>
+          prevCards.map((currentCard) =>
             currentCard._id === card._id ? newCard : currentCard,
           ),
         );
@@ -156,8 +156,8 @@ function App() {
     await api
       .deleteCard(card)
       .then(() => {
-        setCards((state) =>
-          state.filter((currentCard) => currentCard._id !== card._id),
+        setCards((prevCards) =>
+          prevCards.filter((currentCard) => currentCard._id !== card._id),
         );
       })
       .catch((error) => console.error(error));
