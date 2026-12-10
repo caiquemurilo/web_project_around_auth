@@ -62,18 +62,26 @@ function App() {
   }, []);
 
   useEffect(() => {
-    api.getInitialCards().then((data) => {
-      setCards(data);
-    });
-  }, []);
+    if (!isLoggedIn) return;
+    api
+      .getInitialCards()
+      .then((data) => {
+        setCards(data);
+      })
+      .catch((error) => console.error(error));
+  }, [isLoggedIn]);
 
   useEffect(() => {
+    if (!isLoggedIn) return;
     (async () => {
-      await api.getUserInfo().then((data) => {
-        setCurrentUser(data);
-      });
+      await api
+        .getUserInfo()
+        .then((data) => {
+          setCurrentUser(data);
+        })
+        .catch((error) => console.error(error));
     })();
-  }, []);
+  }, [isLoggedIn]);
 
   function handleRegister({ email, password }) {
     auth
@@ -96,9 +104,9 @@ function App() {
       .authorize(email, password)
       .then((userData) => {
         if (userData.token) {
+          setToken(userData.token);
           setIsLoggedIn(true);
           setEmail(email);
-          setToken(userData.token);
           // Redireciona para a página anterior ou para a página inicial (para quando o projeto tiver mais páginas)
           const redirectPath = location.state?.from?.pathname || "/";
           navigate(redirectPath);
@@ -114,6 +122,8 @@ function App() {
     removeToken();
     setIsLoggedIn(false);
     setEmail("");
+    setCurrentUser({});
+    setCards([]);
     navigate("/signin");
   }
 
